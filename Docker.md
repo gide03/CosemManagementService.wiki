@@ -13,4 +13,6 @@ Each frontend and backend directory has its own Dockerfile. And on the root of d
 ## How to deploy
 1. First thing first, we need to setup the nginx and mongodb.
 2. Open terminal, open to repository path
-3. Run this command: docker compose 
+3. Run this command: `docker compose up --build`
+
+> About the command. The command will run the result (compose) after build docker image
