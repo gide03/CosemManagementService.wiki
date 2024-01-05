@@ -1,4 +1,4 @@
-Mongo db uses 2 volumes to store configuration and databases. From this, we need to create new volume for our database. After that, you need to edit the mongodb volumes inside docker-compose.yml such example below:
+Mongo db use 2 volumes to store configuration and databases, we need to create new volume for our database then edit the mongodb volumes inside docker-compose.yml such example below:
 
 ```
 mongodb:
@@ -9,3 +9,5 @@ mongodb:
       - /var/lib/docker/volumes/emx-mongo-config/_data:/data/configdb:rw,z
       - /var/lib/docker/volumes/emx-mongo-data/_data:/data/db:rw,z
 ```
+
+The volume need to be fixed to make sure the data is sustained.
