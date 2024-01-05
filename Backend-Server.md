@@ -1,20 +1,22 @@
-# UI STATE
-UI state refer to workspace condition from user workspace. The UI state in backend refer to class WorkItem, refer to script `./backend/lib/WorkItem.py`. The instance of WorkItem represent an object of COSEM. The data is in JSON file, and it is ready to be rendered by the frontend. The state is not parsed into a pieces of information, it makes a single object have very long string data in `JSON format`. But, inside mongodb, average of a document size is about `4.13kB` which is accaptable. Right (?)
+# 1. UI STATE
+UI state refer to workspace condition from user workspace. The UI state in backend refer to class WorkItem in `./backend/lib/WorkItem.py`. The WorkItem instance represents an object of COSEM, it has class id, logical name, and attribute and method structures. In database, the WorkItem is stored in JSON string, and the frontend (client side) will render that json string into GUI as HTML. It makes us easily to develop the frontend rather split the informations from the backend because we need to merge the information again. In this case, we sacrificed backend storage. 
 
-With storing UI state of frontend directly (frontend application just jsonify the workitem value), it make easier for frontend to just re-render the state after get a specified data from database.
+> The basic principle: user will saw rendered JSON as GUI in their screen. What we design is: how to save their screen to our database. So then in backend will render the UI STATE to a database used for the meter.
 
-# 1. Database Management
-> Using mongoDB as database server. Require pymongo package for python
+# 2. Database Management
+> Because we using mongoDB as database server. We require pymongo package for python
 
-## 1.1 Terms
-In mongodb there is term of Database and Collection. We can think with analogy, like a book rack. A book rack will store the book which is contain pages. If relate it, we can say that the database will keeps collections that store documents.
+The UI state is stored in mongodb database. So far a single UI state takes about 4.13kB in average, which is aceptable, Right (?). In the system, each project is represent as the database, and the collection will defined as the version of contents
+
+## 2.1 Terms
+In mongodb there is term of Database and Collection. Mongodb has book rack analogy. A book rack will store books which is contain pages, it is the same with, mongodb is databases (book rack) that keep bunch of collections (books) which store documents (pages).
 
 I designed the database as follows:
 - Database is the firmware project. Example: `Dev#1`, `Dev#2`, `Dev#3`, and so on.  
 - Collection is the version of cosem list. Example: `1.0`, `1.1`, `1.2`, and so on.
-- Document is the UI state. It is the COSEM object.
+- Document is the UI state, render able data represents COSEM object.
 
-To support new firmware framework I create the collections in a database as following:
+Refer to firmware framework, I design the collections each database project as following:
 - `ui_state wrapper`. The container of all COSEM object of firmware version.
 - `enumsection`. This collection stores all the source of enumerations. If there is update from new COSEM list and the the object name is already registered, we do not need to create new enum section.  The data will updated by importing json file. [Note]
 - `counter`. Every COSEM object has it reference id, it is incremental based on COSEM class id and version. Example `e_ic1_v0_0`, `e_ic1_v0_1`, `e_ic1_v0_2`, ...  [Note]
@@ -24,8 +26,6 @@ To support new firmware framework I create the collections in a database as foll
 the counter that is need to incremental.
 
 Read further about <a href='## 3. Collections'>Collections</a>
-
-## 2. Database
 
 ## 3. Collections
 ### 3.1. enumsection
