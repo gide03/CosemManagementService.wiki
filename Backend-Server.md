@@ -3,6 +3,23 @@ UI state refer to workspace condition from user workspace. The UI state in backe
 
 > The basic principle: user will saw rendered JSON as GUI in their screen. What we design is: how to save their screen to our database. So then in backend will render the UI STATE to a database used for the meter.
 
+## 1.1. WorkItem
+``` .json
+{
+   "title": self.title,
+   "classId": self.classId,
+   "objectName": self.objectName,
+   "logicalName": self.logicalName,
+   "templates": self.templates,
+   "selectedVersion": self.selectedVersion,
+   "captureObject": self.captureObject,
+   "accessRight": self.accessRight,
+   "attribute": temp_attribute,
+   "method": temp_method,
+   "comment": self.comment
+}
+```
+
 # 2. Database Management
 > Because we using mongoDB as database server. We require pymongo package for python
 
