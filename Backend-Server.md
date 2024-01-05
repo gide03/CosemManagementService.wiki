@@ -29,9 +29,8 @@ Read further about <a href='## 3. Collections'>Collections</a>
 
 ## 2.2. Collections
 ### 2.2.1. enumsection
-This collection keeps the pair of modifier and the source of the enumeration. The source devided by 3: "NLR", "NLR2", "LR". The source is actually where the data is stored inside microcontroller. In my case "NLR" is related to device application, "NLR2" is signal processing data, "LR" is low layer application.
+This collection keeps the pair of modifier and the source of the enumeration. The source devided by 3: `NLR`, `NLR2`, `LR`. This data will inform firmware developers where the data is stored. `NLR` is realted to application, `LR` is metrology, `NLR2` is power quality.
 
 ### 2.2.2. counter
-This collection keeps the reference id, which is incremental for the same COSEM class id and version. When backend receive new registration object that has the same name, reference id will reused. There also a `counter` document that store last state of the counter, it will increment if backend ask to store new object that doesn't exist.
+This collection keeps the `reference id`, which is incremental for the same COSEM class id and version. This information is static in developers point of view. When backend receive new registration object that has the same name, reference id will reused. There also a `counter` document that store last state of the counter, it will increment if backend need to store new object.
 
-> modifier is just like an enumerator that represented in string instead of numerical data
